@@ -13,12 +13,12 @@ const client = new MongoClient(uri, {
 
 
 export const collections = {
-    UserActivation: "users",
+    USER: "user",
     EXPENSES: "expenses",
     CATEGORIES: "categories"
 }
 
 
-export const dbConnect = async (collectionName: string) => {
+export const dbConnect = (collectionName: string) => {
     return client.db(dbName).collection(collectionName)
 }

@@ -1,6 +1,11 @@
+"use client";
+
 import Link from "next/link";
+import { useSession, signOut } from "next-auth/react";
 
 const Banner = () => {
+    const { data: session } = useSession();
+
     return (
         <div className="min-h-[calc(100vh-4rem)] bg-[#0a0a0a] text-white py-20 px-4 font-sans flex flex-col items-center justify-center">
 
@@ -18,13 +23,29 @@ const Banner = () => {
                 where your money goes - no subscription required.
             </p>
 
-            <div className="flex flex-col sm:flex-row gap-4 mb-20">
-                <Link href="/register" className="px-6 py-3 rounded-lg bg-transparent border border-[#27272a] text-white font-semibold hover:bg-[#18181b] transition-colors text-center">
-                    Create free account
-                </Link>
-                <Link href="#demo" className="px-6 py-3 rounded-lg bg-transparent border border-[#27272a] text-white font-semibold hover:bg-[#18181b] transition-colors text-center">
-                    View demo
-                </Link>
+            <div className="flex flex-col sm:flex-row gap-4 mb-20 items-center justify-center">
+                {session ? (
+                    <>
+                        <div className="px-6 py-3 rounded-lg bg-[#18181b] border border-[#27272a] text-white font-medium">
+                            Welcome back, <span className="font-bold text-[#4b93ff]">{session.user?.name || session.user?.email}</span>!
+                        </div>
+                        <button
+                            onClick={() => signOut()}
+                            className="px-6 py-3 rounded-lg bg-red-500/10 border border-red-500/30 text-red-400 font-semibold hover:bg-red-500/20 transition-colors text-center"
+                        >
+                            Log out
+                        </button>
+                    </>
+                ) : (
+                    <>
+                        <Link href="/register" className="px-6 py-3 rounded-lg bg-[#4b93ff] border border-transparent text-white font-semibold hover:bg-blue-600 transition-colors text-center">
+                            Create free account
+                        </Link>
+                        <Link href="/login" className="px-6 py-3 rounded-lg bg-transparent border border-[#27272a] text-white font-semibold hover:bg-[#18181b] transition-colors text-center">
+                            Log in
+                        </Link>
+                    </>
+                )}
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6 w-full max-w-5xl">
