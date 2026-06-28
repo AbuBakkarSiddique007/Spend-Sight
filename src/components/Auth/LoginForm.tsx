@@ -56,7 +56,7 @@ export default function LoginForm() {
     };
 
     return (
-        <div className="w-full max-w-md space-y-8 bg-[#141414] p-8 rounded-2xl border border-[#2a2a2a] shadow-xl">
+        <div className="w-full max-w-md space-y-6 bg-[#141414] p-6 sm:p-8 rounded-2xl border border-[#2a2a2a] shadow-xl">
             <div className="text-center">
                 <h2 className="mt-6 text-3xl font-bold tracking-tight text-white">Welcome back</h2>
                 <p className="mt-2 text-sm text-[#a1a1aa]">

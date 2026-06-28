@@ -32,7 +32,7 @@ export default function RegisterForm() {
         setIsLoading(true);
         try {
             const res = await registerUser(payload);
-            
+
             if (res.success) {
                 Swal.fire({
                     title: "Success!",
@@ -44,14 +44,14 @@ export default function RegisterForm() {
                     timer: 2000,
                     showConfirmButton: false
                 });
-                
+
                 // Auto login after successful registration
                 const signInRes = await signIn("credentials", {
                     email: payload.email,
                     password: payload.password,
                     redirect: false,
                 });
-                
+
                 if (signInRes?.ok) {
                     router.push("/");
                     router.refresh();
@@ -59,7 +59,7 @@ export default function RegisterForm() {
                 } else {
                     router.push("/login");
                 }
-                
+
             } else {
                 Swal.fire({
                     title: "Error!",
@@ -78,7 +78,7 @@ export default function RegisterForm() {
     };
 
     return (
-        <div className="w-full max-w-md space-y-8 bg-[#141414] p-8 rounded-2xl border border-[#2a2a2a] shadow-xl">
+        <div className="w-full max-w-md space-y-6 bg-[#141414] p-6 sm:p-8 rounded-2xl border border-[#2a2a2a] shadow-xl">
             <div className="text-center">
                 <h2 className="mt-6 text-3xl font-bold tracking-tight text-white">Create an account</h2>
                 <p className="mt-2 text-sm text-[#a1a1aa]">
@@ -91,31 +91,31 @@ export default function RegisterForm() {
             <form className="mt-8 space-y-6" onSubmit={handleRegisterForm}>
                 <div className="space-y-4">
                     <div>
-                        <label 
-                        htmlFor="name" 
-                        className="block text-sm font-medium text-gray-300">Full Name</label>
+                        <label
+                            htmlFor="name"
+                            className="block text-sm font-medium text-gray-300">Full Name</label>
 
-                        <input 
-                        id="name" 
-                        name="name" 
-                        type="text" 
-                        autoComplete="name" 
-                        required
+                        <input
+                            id="name"
+                            name="name"
+                            type="text"
+                            autoComplete="name"
+                            required
                             className="mt-1 block w-full appearance-none rounded-lg border border-[#3f3f46] bg-[#0a0a0a] px-3 py-2 text-white placeholder-gray-500 focus:border-[#4b93ff] focus:outline-none focus:ring-1 focus:ring-[#4b93ff] sm:text-sm transition-colors"
                             placeholder="Enter your name..." />
                     </div>
 
                     <div>
-                        <label 
-                         htmlFor="email" 
-                        className="block text-sm font-medium text-gray-300">Email address</label>
+                        <label
+                            htmlFor="email"
+                            className="block text-sm font-medium text-gray-300">Email address</label>
 
-                        <input 
-                        id="email" 
-                        name="email" 
-                        type="email" 
-                        autoComplete="email" 
-                        required
+                        <input
+                            id="email"
+                            name="email"
+                            type="email"
+                            autoComplete="email"
+                            required
                             className="mt-1 block w-full appearance-none rounded-lg border border-[#3f3f46] bg-[#0a0a0a] px-3 py-2 text-white placeholder-gray-500 focus:border-[#4b93ff] focus:outline-none focus:ring-1 focus:ring-[#4b93ff] sm:text-sm transition-colors"
                             placeholder="Enter your email..." />
                     </div>
@@ -129,8 +129,8 @@ export default function RegisterForm() {
                 </div>
 
                 <div>
-                    <button 
-                        type="submit" 
+                    <button
+                        type="submit"
                         disabled={isLoading}
                         className="flex w-full justify-center rounded-lg border border-transparent bg-[#4b93ff] py-2.5 px-4 text-sm font-bold text-white shadow-sm hover:bg-blue-600 focus:outline-none focus:ring-2 focus:ring-[#4b93ff] focus:ring-offset-2 focus:ring-offset-[#141414] transition-colors disabled:opacity-50 disabled:cursor-not-allowed">
                         {isLoading ? "Creating account..." : "Create account"}
